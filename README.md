@@ -1,92 +1,81 @@
+# 🌡️ DHT11 Temperature & Humidity Monitor — ESP32 Web Server
 
-# DHT-11_With-ESPServer# 🔥 Smart Health Monitoring System (ESP / Arduino Based)
+A Wi-Fi-enabled ESP32 project that reads temperature and humidity from a DHT11 sensor and serves a live dashboard from the microcontroller.
 
-## 📌 Overview
-This project is a real-time health monitoring system that measures vital parameters such as **Heart Rate (BPM)** and **SpO2 (Oxygen Level)** using sensors and displays/transmits the data using a microcontroller (ESP8266/ESP32/Arduino).
+## ✨ Features
 
-It can be integrated with IoT platforms like Firebase for remote monitoring.
+- Live temperature (°C) and relative humidity (%) readings
+- ESP32-hosted web dashboard
+- Live line charts using Chart.js
+- JSON endpoint for current sensor data
+- CSV download endpoint
+- Rolling chart history in the browser
 
----
+## 🧰 Hardware
 
-## 🚀 Features
-- ❤️ Real-time Heart Rate (BPM) monitoring  
-- 🫁 SpO2 (Oxygen Level) detection  
-- 📡 Wireless data transmission (WiFi-based)  
-- ☁️ Cloud integration (Firebase / Web dashboard)  
-- 📊 Live data visualization  
-- 🔔 Can be extended for alerts (abnormal values)
+- ESP32 development board
+- DHT11 temperature and humidity sensor
+- Jumper wires
+- USB power supply
 
----
+## 🔌 Wiring
 
-## 🛠️ Hardware Requirements
-- ESP8266 / ESP32 / Arduino  
-- MAX30100 / MAX30102 Sensor  
-- Jumper wires  
-- Breadboard  
-- Power supply  
+| DHT11 | ESP32 |
+|---|---|
+| VCC | 3.3V |
+| GND | GND |
+| DATA | GPIO 4 |
 
----
+Check the pinout of your particular DHT11 module before connecting it.
 
-## 💻 Software Requirements
-- Arduino IDE  
-- Required Libraries:
-  - Wire.h  
-  - WiFi.h / ESP8266WiFi.h  
-  - MAX30100_PulseOximeter / MAX30102 library  
-  - Firebase library (if used)
+## 🛠️ Software
 
----
+- Arduino IDE
+- ESP32 board support package
+- DHT sensor library
+- `WiFi.h`
+- `WebServer.h`
+- Chart.js (loaded by the dashboard from a CDN)
 
-## 🔌 Circuit Connections
-| Sensor Pin | Microcontroller Pin |
-|------------|--------------------|
-| VCC        | 3.3V               |
-| GND        | GND                |
-| SDA        | D2 / GPIO4         |
-| SCL        | D1 / GPIO5         |
+## 🌐 Dashboard Endpoints
 
-> ⚠️ Note: Pin numbers may vary depending on board.
+| Endpoint | Purpose |
+|---|---|
+| `/` | Live dashboard |
+| `/data` | Current temperature and humidity as JSON |
+| `/download` | CSV data download |
 
----
+## 🚀 Getting Started
 
-## ⚙️ Working Principle
-1. The sensor detects blood oxygen level and heart rate.
-2. Microcontroller processes the sensor data.
-3. Data is displayed on Serial Monitor / Web Dashboard.
-4. Optional: Data is sent to Firebase for remote access.
+1. Install ESP32 board support in Arduino IDE.
+2. Install the DHT sensor library and its required dependencies.
+3. Open `DHT11_esp_server_Code.ino`.
+4. Set your Wi-Fi SSID and password locally in the sketch.
+5. Select the correct ESP32 board and COM port, then upload.
+6. Open Serial Monitor at **115200 baud**.
+7. Copy the IP address printed after Wi-Fi connects.
+8. Open that IP address in a browser on a device connected to the same Wi-Fi network.
 
----
+> **Credential safety:** Do not commit real Wi-Fi passwords or private keys to a public repository. Keep local credentials out of version control.
 
-## 📸 Output
-- BPM and SpO2 values shown in Serial Monitor  
-- Data updates in real-time on dashboard  
+## 📝 Implementation Notes
 
----
+- The web dashboard polls the `/data` endpoint every two seconds.
+- Chart history is maintained in the browser and is limited to the most recent 200 points.
+- CSV readings are accumulated in ESP32 RAM and are cleared when the board restarts.
+- The dashboard loads Chart.js from a CDN, so the viewing device needs internet access for the chart library.
 
-## ▶️ How to Run
-1. Install Arduino IDE  
-2. Install required libraries  
-3. Connect hardware as per circuit  
-4. Open `.ino` file  
-5. Select correct board & COM port  
-6. Upload the code  
-7. Open Serial Monitor  
+## 🔭 Possible Improvements
 
----
-
-## 🌐 Future Improvements
-- Mobile app integration  
-- Alert system (SMS/Notification)  
-- Data logging & analysis  
-- AI-based health prediction  
-
----
+- Validate DHT readings before returning JSON
+- Add reconnect handling when Wi-Fi is lost
+- Store timestamped history more reliably
+- Add screenshots of the hardware wiring and dashboard output
 
 ## 👨‍💻 Author
-**Narasimha Swamy S**  
-ECE Student  
+
+**Narasimha Swamy S** · Electronics & Communication Engineering
 
 ---
 
-## 📄 License
-This project is open-source and free to use for educational purposes.
+⭐ If this project is useful, consider starring the repository.
