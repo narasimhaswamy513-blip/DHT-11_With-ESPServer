@@ -20,7 +20,7 @@ float tempHistory[MAX_DATA];
 float humHistory[MAX_DATA];
 int dataIndex = 0;
 
-String csvData = "Time,Temperature,Humidity\\n";
+String csvData = "Time,Temperature,Humidity\n";
 
 // MAIN PAGE
 void handleRoot() {
@@ -285,7 +285,7 @@ humHistory[dataIndex]=humidity;
 
 String timeStamp=String(millis()/1000);
 
-csvData += timeStamp + "," + temperature + "," + humidity + "\\n";
+csvData += timeStamp + "," + temperature + "," + humidity + "\n";
 
 dataIndex++;
 if(dataIndex>=MAX_DATA) dataIndex=0;
