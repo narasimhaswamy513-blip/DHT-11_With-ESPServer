@@ -5,8 +5,9 @@
 #define DHTPIN 4
 #define DHTTYPE DHT11
 
-const char* ssid = "RSES";
-const char* password = "46yur1fvfa";
+// Set your credentials locally. Do not commit real passwords.
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 
 DHT dht(DHTPIN, DHTTYPE);
 WebServer server(80);
@@ -19,11 +20,10 @@ float tempHistory[MAX_DATA];
 float humHistory[MAX_DATA];
 int dataIndex = 0;
 
-String csvData = "Time,Temperature,Humidity\n";
-
+String csvData = "Time,Temperature,Humidity\\n";
 
 // MAIN PAGE
-void handleRoot(){
+void handleRoot() {
 
 String page = R"rawliteral(
 
@@ -269,19 +269,23 @@ server.send(200,"text/html",page);
 
 }
 
-
 // SENSOR DATA
-void handleData(){
+void handleData() {
 
 humidity = dht.readHumidity();
 temperature = dht.readTemperature();
+
+if (isnan(humidity) || isnan(temperature)) {
+  server.send(503, "application/json", "{\"error\":\"DHT11 read failed\"}");
+  return;
+}
 
 tempHistory[dataIndex]=temperature;
 humHistory[dataIndex]=humidity;
 
 String timeStamp=String(millis()/1000);
 
-csvData += timeStamp + "," + temperature + "," + humidity + "\n";
+csvData += timeStamp + "," + temperature + "," + humidity + "\\n";
 
 dataIndex++;
 if(dataIndex>=MAX_DATA) dataIndex=0;
@@ -298,14 +302,12 @@ server.send(200,"application/json",json);
 
 }
 
-
 // CSV DOWNLOAD
-void handleDownload(){
+void handleDownload() {
 server.send(200,"text/csv",csvData);
 }
 
-
-void setup(){
+void setup() {
 
 Serial.begin(115200);
 
@@ -334,6 +336,6 @@ server.begin();
 
 }
 
-void loop(){
+void loop() {
 server.handleClient();
 }
